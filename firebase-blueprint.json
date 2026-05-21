@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile data for students and staff",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "DRIVER", "CONDUCTOR", "ADMIN"] },
+        "studentId": { "type": "string" },
+        "busId": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Bus": {
+      "title": "Bus",
+      "description": "Bus fleet unit details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "string" },
+        "route": { "type": "string" },
+        "date": { "type": "string" },
+        "schedule": { "type": "string" },
+        "status": { "type": "string", "enum": ["IDLE", "OVR", "COMPLETED"] },
+        "currentLocation": { "$ref": "#/entities/BusLocation" },
+        "driverUid": { "type": "string" },
+        "conductorUid": { "type": "string" }
+      }
+    },
+    "BusLocation": {
+      "title": "Bus Location",
+      "description": "Real-time telemetry for a bus",
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "speed": { "type": "number" },
+        "lastUpdate": { "type": "number" }
+      }
+    },
+    "BusAlert": {
+      "title": "Bus Alert",
+      "description": "Operational alert broadcasted from a bus",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "sender": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "Bus booking ticket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "busId": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "CANCELLED"] },
+        "boarded": { "type": "boolean" },
+        "seat": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "buses/{busId}": {
+      "schema": "Bus",
+      "description": "Bus fleet data"
+    },
+    "bus_alerts/{busId}/{alertId}": {
+      "schema": "BusAlert",
+      "description": "Bus operational alerts"
+    },
+    "tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Booking tickets"
+    }
+  }
+}

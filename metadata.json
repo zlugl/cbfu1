@@ -1,0 +1,10 @@
+{
+  "name": "Student Bus Express",
+  "description": "Comprehensive student bus ticketing system with real-time tracking, multi-role dashboards, and secure seat booking.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
